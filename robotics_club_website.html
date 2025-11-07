@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stony Point Robotics Club</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn.home {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-btn.ai {
+            background: linear-gradient(135deg, #FFD700, #000000);
+            color: white;
+        }
+
+        .nav-btn.jv {
+            background: linear-gradient(135deg, #FF1493, #00FF00);
+            color: white;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            min-height: 400px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: scale(1.02);
+        }
+
+        .team-header {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .team-colors {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .color-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .ai-gold {
+            background: #FFD700;
+        }
+
+        .ai-black {
+            background: #000000;
+        }
+
+        .jv-pink {
+            background: #FF1493;
+        }
+
+        .jv-green {
+            background: #00FF00;
+        }
+
+        .team-info {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .nav-btn {
+                padding: 12px 24px;
+                font-size: 1em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .team-header {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Stony Point Robotics Club</h1>
+            <p class="subtitle">Building the Future, One Robot at a Time</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn home" onclick="showPage('home')">Home</button>
+            <button class="nav-btn ai" onclick="showPage('ai')">Artificial Ignorance</button>
+            <button class="nav-btn jv" onclick="showPage('jv')">Junior Varsity</button>
+        </nav>
+
+        <div class="content">
+            <!-- Home Page -->
+            <div id="home" class="page active">
+                <h2 style="font-size: 2.5em; margin-bottom: 30px; text-align: center;">Welcome to Stony Point Robotics!</h2>
+                <p style="font-size: 1.3em; text-align: center; margin-bottom: 40px;">
+                    We are a passionate community of students dedicated to innovation, engineering, and competitive robotics.
+                </p>
+
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Build Robots</h3>
+                        <p>Design and construct competitive robots using cutting-edge technology</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Compete</h3>
+                        <p>Participate in regional and national robotics competitions</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">💡</div>
+                        <h3>Learn</h3>
+                        <p>Develop skills in programming, engineering, and teamwork</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Collaborate</h3>
+                        <p>Work with teammates to solve complex challenges</p>
+                    </div>
+                </div>
+
+                <div class="team-card" style="margin-top: 40px;">
+                    <h3 style="font-size: 2em; margin-bottom: 20px;">Our Teams</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">
+                        Our club consists of two competitive teams, each bringing unique strengths and creativity to every challenge. 
+                        <strong>Artificial Ignorance</strong> and <strong>Junior Varsity</strong> represent the best of Stony Point's 
+                        engineering talent, competing at the highest levels while fostering a culture of innovation and excellence.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Artificial Ignorance Page -->
+            <div id="ai" class="page">
+                <div class="team-header" style="background: linear-gradient(135deg, #FFD700, #000000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    Artificial Ignorance
+                </div>
+
+                <div class="team-colors">
+                    <div class="color-box ai-gold"></div>
+                    <div class="color-box ai-black"></div>
+                </div>
+
+                <div class="team-info">
+                    <p style="text-align: center; margin-bottom: 30px;">
+                        <strong>Team Colors:</strong> Gold & Black
+                    </p>
+
+                    <h3 style="font-size: 2em; margin: 30px 0 20px;">About Our Team</h3>
+                    <p>
+                        Artificial Ignorance is our premier robotics team, known for innovative design solutions and competitive excellence. 
+                        Despite our humorous name, we bring serious engineering prowess to every competition. Our team specializes in 
+                        autonomous programming, mechanical design, and strategic gameplay.
+                    </p>
+
+                    <h3 style="font-size: 2em; margin: 30px 0 20px;">Team Achievements</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 10px 0; font-size: 1.1em;">🏅 Regional Champions 2024</li>
+                        <li style="padding: 10px 0; font-size: 1.1em;">⭐ Innovation Award Winner</li>
+                        <li style="padding: 10px 0; font-size: 1.1em;">🎯 Autonomous Programming Excellence</li>
+                    </ul>
+
+                    <h3 style="font-size: 2em; margin: 30px 0 20px;">What We Do</h3>
+                    <p>
+                        Our team meets regularly to design, build, and program competitive robots. We participate in various robotics 
+                        competitions throughout the year, constantly pushing the boundaries of what's possible with robotics technology. 
+                        Members gain hands-on experience in CAD design, programming, electronics, and project management.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Junior Varsity Page -->
+            <div id="jv" class="page">
+                <div class="team-header" style="background: linear-gradient(135deg, #FF1493, #00FF00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    Junior Varsity
+                </div>
+
+                <div class="team-colors">
+                    <div class="color-box jv-pink"></div>
+                    <div class="color-box jv-green"></div>
+                </div>
+
+                <div class="team-info">
+                    <p style="text-align: center; margin-bottom: 30px;">
+                        <strong>Team Colors:</strong> Hot Pink & Green
+                    </p>
+
+                    <h3 style="font-size: 2em; margin: 30px 0 20px;">About Our Team</h3>
+                    <p>
+                        Junior Varsity brings energy, creativity, and bold ideas to the robotics arena. With our vibrant team colors 
+                        reflecting our dynamic spirit, we tackle every challenge with enthusiasm and innovation. Our team focuses on 
+                        developing fundamental robotics skills while creating competitive machines that stand out in every competition.
+                    </p>
+
+                    <h3 style="font-size: 2em; margin: 30px 0 20px;">Team Achievements</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 10px 0; font-size: 1.1em;">🌟 Rising Star Award</li>
+                        <li style="padding: 10px 0; font-size: 1.1em;">🎨 Best Design Recognition</li>
+                        <li style="padding: 10px 0; font-size: 1.1em;">🚀 Most Improved Team</li>
+                    </ul>
+
+                    <h3 style="font-size: 2em; margin: 30px 0 20px;">What We Do</h3>
+                    <p>
+                        Junior Varsity provides an excellent entry point for students interested in robotics while maintaining a 
+                        competitive edge. Our team emphasizes skill development, creative problem-solving, and teamwork. Members learn 
+                        everything from basic programming and mechanical design to advanced competition strategies, all while having 
+                        fun and making lasting friendships.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
